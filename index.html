@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="music-player">
+
+        <!-- Album Cover -->
+        <img src="images/cover1.jpg" alt="Album Cover" class="cover">
+
+        <!-- Song Information -->
+        <h2 id="title">Song Title</h2>
+        <p id="artist">Artist Name</p>
+
+        <!-- Audio -->
+        <audio id="audio"></audio>
+
+        <!-- Progress -->
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+
+            <input type="range"
+                   id="progress"
+                   value="0"
+                   min="0"
+                   max="100">
+
+            <span id="duration">0:00</span>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+
+    <button id="shuffle">
+        <i class="fas fa-random"></i>
+    </button>
+
+    <button id="prev">
+        <i class="fas fa-backward"></i>
+    </button>
+
+    <button id="play">
+        <i class="fas fa-play"></i>
+    </button>
+
+    <button id="next">
+        <i class="fas fa-forward"></i>
+    </button>
+
+    <button id="repeat">
+        <i class="fas fa-redo"></i>
+    </button>
+
+</div>
+
+<div class="favorite">
+    <button id="favorite">
+        <i class="far fa-heart"></i>
+    </button>
+</div>
+
+        <!-- Volume -->
+        <div class="volume">
+
+            <i class="fas fa-volume-up"></i>
+
+            <input type="range"
+                   id="volume"
+                   min="0"
+                   max="1"
+                   step="0.1"
+                   value="1">
+
+        </div>
+        <!-- Playlist -->
+        <div class="playlist">
+
+            <h3>Playlist</h3>
+
+            <ul id="playlist">
+                <li data-index="0">🎵 Games Worldbeat</li>
+                <li data-index="1">🎵 If I Could Then I Would</li>
+                <li data-index="2">🎵 We'll Be Okay</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

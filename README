@@ -1,0 +1,44 @@
+# 🎵 CodeAlpha Music Player
+
+A responsive Music Player built using HTML, CSS, and JavaScript.
+
+## Features
+
+- ▶️ Play / Pause Music
+- ⏮ Previous Song
+- ⏭ Next Song
+- 🔀 Shuffle Songs
+- 🔁 Repeat Song
+- ❤️ Favorite Button
+- 📊 Progress Bar
+- 🔊 Volume Control
+- 💿 Rotating Album Cover
+- 📃 Playlist
+- 📱 Responsive Design
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Font Awesome
+
+## Folder Structure
+
+CodeAlpha_MusicPlayer/
+
+├── images/
+
+├── music/
+
+├── index.html
+
+├── style.css
+
+├── script.js
+
+└── README.md
+
+## Author
+
+Nandhini Ulasala
