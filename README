@@ -1,8 +1,8 @@
 # 🎵 CodeAlpha Music Player
 
-A responsive Music Player built using HTML, CSS, and JavaScript.
+  A responsive Music Player built using HTML, CSS, and JavaScript.
 
-## Features
+ # Features
 
 - ▶️ Play / Pause Music
 - ⏮ Previous Song
@@ -16,14 +16,14 @@ A responsive Music Player built using HTML, CSS, and JavaScript.
 - 📃 Playlist
 - 📱 Responsive Design
 
-## Technologies Used
+# Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
 - Font Awesome
 
-## Folder Structure
+# Folder Structure
 
 CodeAlpha_MusicPlayer/
 
@@ -39,6 +39,6 @@ CodeAlpha_MusicPlayer/
 
 └── README.md
 
-## Author
+# Author
 
 Nandhini Ulasala
