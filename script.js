@@ -27,17 +27,25 @@ const cover = document.querySelector(".cover");
 const playBtn = document.getElementById("play");
 const prevBtn = document.getElementById("prev");
 const nextBtn = document.getElementById("next");
+const shuffleBtn = document.getElementById("shuffle");
+const repeatBtn = document.getElementById("repeat");
+const favoriteBtn = document.getElementById("favorite");
 
 const progress = document.getElementById("progress");
 const volume = document.getElementById("volume");
 const currentTime = document.getElementById("current-time");
 const duration = document.getElementById("duration");
 
+const playlistItems = document.querySelectorAll("#playlist li");
+
 let currentSong = 0;
 let isPlaying = false;
+let repeat = false;
+let favorites = [false, false, false];
 
 // Load Song
 function loadSong(index) {
+
     title.textContent = songs[index].title;
     artist.textContent = songs[index].artist;
     audio.src = songs[index].src;
@@ -46,29 +54,50 @@ function loadSong(index) {
     progress.value = 0;
     currentTime.textContent = "0:00";
 
-     
+    audio.onloadedmetadata = () => {
+        duration.textContent = formatTime(audio.duration);
+    };
+
+    updatePlaylist();
+    updateFavoriteButton();
 }
 
-loadSong(currentSong);
+// Play Song
+function playSong() {
 
+    audio.play();
 
-// Play & Pause
+    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+
+    cover.classList.add("playing");
+
+    isPlaying = true;
+}
+
+// Pause Song
+function pauseSong() {
+
+    audio.pause();
+
+    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+
+    cover.classList.remove("playing");
+
+    isPlaying = false;
+}
+
+// Play / Pause Button
 playBtn.addEventListener("click", () => {
 
     if (isPlaying) {
-        audio.pause();
-        playBtn.innerHTML = '<i class="fas fa-play"></i>';
-        cover.classList.remove("playing");
+        pauseSong();
     } else {
-        audio.play();
-        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
-        cover.classList.add("playing");
+        playSong();
     }
 
-    isPlaying = !isPlaying;
 });
 
-// Next Song
+// Next Button
 nextBtn.addEventListener("click", () => {
 
     currentSong++;
@@ -78,16 +107,11 @@ nextBtn.addEventListener("click", () => {
     }
 
     loadSong(currentSong);
-    updatePlaylist();
+    playSong();
 
-    audio.play();
-    isPlaying = true;
-
-    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
-    cover.classList.add("playing");
 });
 
-// Previous Song
+// Previous Button
 prevBtn.addEventListener("click", () => {
 
     currentSong--;
@@ -97,16 +121,58 @@ prevBtn.addEventListener("click", () => {
     }
 
     loadSong(currentSong);
-    updatePlaylist();
+    playSong();
 
-    audio.play();
-    isPlaying = true;
-
-    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
-    cover.classList.add("playing");
 });
 
-// Update Progress Bar
+// Playlist Click
+playlistItems.forEach((item) => {
+
+    item.addEventListener("click", () => {
+
+        currentSong = Number(item.dataset.index);
+
+        loadSong(currentSong);
+
+        playSong();
+
+    });
+
+});
+
+// Shuffle
+shuffleBtn.addEventListener("click", () => {
+
+    currentSong = Math.floor(Math.random() * songs.length);
+
+    loadSong(currentSong);
+
+    playSong();
+
+});
+
+// Repeat
+repeatBtn.addEventListener("click", () => {
+
+    repeat = !repeat;
+
+    audio.loop = repeat;
+
+    repeatBtn.style.background = repeat ? "#667eea" : "white";
+    repeatBtn.style.color = repeat ? "white" : "#667eea";
+
+});
+
+// Favorite
+favoriteBtn.addEventListener("click", () => {
+
+    favorites[currentSong] = !favorites[currentSong];
+
+    updateFavoriteButton();
+
+});
+
+// Progress Bar
 audio.addEventListener("timeupdate", () => {
 
     if (audio.duration) {
@@ -120,43 +186,68 @@ audio.addEventListener("timeupdate", () => {
 
 });
 
-// Seek Song
+// Seek
 progress.addEventListener("input", () => {
 
     audio.currentTime = (progress.value / 100) * audio.duration;
 
 });
 
-// Volume Control
+// Volume
 volume.addEventListener("input", () => {
 
     audio.volume = volume.value;
 
 });
 
-// Auto Play Next Song
+// Auto Next
 audio.addEventListener("ended", () => {
 
-    currentSong++;
+    if (!repeat) {
 
-    if (currentSong >= songs.length) {
-        currentSong = 0;
+        currentSong++;
+
+        if (currentSong >= songs.length) {
+            currentSong = 0;
+        }
+
+        loadSong(currentSong);
+
+        playSong();
+
     }
-
-    loadSong(currentSong);
-    updatePlaylist();
-
-    audio.play();
-
-    playBtn.innerHTML = '<i class="fas fa-pause"></i>';
-
-    cover.classList.add("playing");
-
-    isPlaying = true;
 
 });
 
-// Format Time
+// Playlist Highlight
+function updatePlaylist() {
+
+    playlistItems.forEach(item => {
+        item.classList.remove("active");
+    });
+
+    playlistItems[currentSong].classList.add("active");
+
+}
+
+// Favorite Update
+function updateFavoriteButton() {
+
+    if (favorites[currentSong]) {
+
+        favoriteBtn.classList.add("active");
+        favoriteBtn.innerHTML = '<i class="fas fa-heart"></i>';
+
+    } else {
+
+        favoriteBtn.classList.remove("active");
+        favoriteBtn.innerHTML = '<i class="far fa-heart"></i>';
+
+    }
+
+}
+
+// Time Format
 function formatTime(time) {
 
     const minutes = Math.floor(time / 60);
@@ -165,101 +256,6 @@ function formatTime(time) {
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
 
 }
-const favoriteBtn = document.getElementById("favorite");
-const shuffleBtn = document.getElementById("shuffle");
-const repeatBtn = document.getElementById("repeat");
 
-let repeat = false;
-
-// Favorite
-favoriteBtn.addEventListener("click", () => {
-
-    favoriteBtn.classList.toggle("active");
-
-    if(favoriteBtn.classList.contains("active")){
-
-        favoriteBtn.innerHTML='<i class="fas fa-heart"></i>';
-
-    }else{
-
-        favoriteBtn.innerHTML='<i class="far fa-heart"></i>';
-
-    }
-
-});
-
-// Shuffle
-shuffleBtn.addEventListener("click",()=>{
-
-    currentSong=Math.floor(Math.random()*songs.length);
-
-    loadSong(currentSong);
-    updatePlaylist();
-
-    audio.play();
-
-    playBtn.innerHTML='<i class="fas fa-pause"></i>';
-
-    cover.classList.add("playing");
-
-    isPlaying=true;
-
-});
-
-// Repeat
-
-repeatBtn.addEventListener("click",()=>{
-
-    repeat=!repeat;
-
-    audio.loop=repeat;
-
-    repeatBtn.style.background=repeat?"#667eea":"white";
-
-    repeatBtn.style.color=repeat?"white":"#667eea";
-
-});
-// Playlist
-const playlistItems = document.querySelectorAll("#playlist li");
-
-playlistItems.forEach((item) => {
-
-    item.addEventListener("click", () => {
-
-        currentSong = Number(item.dataset.index);
-
-        loadSong(currentSong);
-        updatePlaylist();
-
-        console.log("Current song:", songs[currentSong].title);
-        console.log("Audio source:", audio.src);
-
-        audio.play()
-            .then(() => {
-                console.log("Playing...");
-            })
-            .catch(err => {
-                console.log("Play Error:", err);
-            });
-
-        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
-        cover.classList.add("playing");
-        isPlaying = true;
-
-    });
-
-});
-
-
-function updatePlaylist(){
-
-    playlistItems.forEach(item=>{
-        item.classList.remove("active");
-    });
-
-    playlistItems[currentSong].classList.add("active");
-
-}
-
+// Initial Load
 loadSong(currentSong);
-updatePlaylist();

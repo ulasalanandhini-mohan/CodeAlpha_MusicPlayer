@@ -15,6 +15,9 @@ body{
     background:linear-gradient(-45deg,#667eea,#764ba2,#6a11cb,#2575fc);
     background-size:400% 400%;
     animation:bgAnimation 10s ease infinite;
+    padding:30px 0;
+    overflow-y:auto;
+    
 }
 
 @keyframes bgAnimation{
@@ -37,7 +40,7 @@ body{
 
 .music-player{
 
-    width:400px;
+    width:380px;
     padding:30px;
 
     border-radius:25px;
@@ -350,6 +353,164 @@ body{
     #play{
         width:60px;
         height:60px;
+    }
+
+}
+.playlist li.active {
+    background:#667eea;
+    color: white;
+    font-weight: bold;
+    transform: scale(1.02);
+}
+
+.playlist li {
+    transition: all 0.3s ease;
+}
+#volume,
+#progress {
+    accent-color: #667eea;
+}
+#play {
+    background: #667eea;
+    color: white;
+}
+
+#play:hover {
+    background: #4f5bd5;
+}
+/*MOBILE (0px - 480px) */
+@media (max-width:480px){
+
+    body{
+        padding:20px 10px;
+        align-items:flex-start;
+    }
+
+    .music-player{
+        width:95%;
+        padding:20px;
+        border-radius:20px;
+    }
+
+    .cover{
+        width:170px;
+        height:170px;
+    }
+
+    #title{
+        font-size:24px;
+    }
+
+    #artist{
+        font-size:16px;
+    }
+
+    .controls{
+        gap:10px;
+        flex-wrap:wrap;
+    }
+
+    .controls button{
+        width:50px;
+        height:50px;
+        font-size:18px;
+    }
+
+    #play{
+        width:60px;
+        height:60px;
+        font-size:24px;
+    }
+
+    .favorite button{
+        width:50px;
+        height:50px;
+        font-size:20px;
+    }
+
+    .playlist li{
+        font-size:15px;
+        padding:10px;
+    }
+}
+
+/* TABLET (481px - 768px) */
+@media (min-width:481px) and (max-width:768px){
+
+    body{
+        padding:30px 15px;
+    }
+
+    .music-player{
+        width:420px;
+    }
+
+    .cover{
+        width:200px;
+        height:200px;
+    }
+
+    #title{
+        font-size:30px;
+    }
+
+    .controls button{
+        width:55px;
+        height:55px;
+    }
+
+    #play{
+        width:65px;
+        height:65px;
+    }
+
+}
+
+/*LAPTOP (769px - 1024px)*/
+@media (min-width:769px) and (max-width:1024px){
+
+    .music-player{
+        width:420px;
+    }
+
+    .cover{
+        width:220px;
+        height:220px;
+    }
+
+}
+
+
+   /*LARGE DESKTOP (1025px+)*/
+@media (min-width:1025px){
+
+    .music-player{
+        width:450px;
+        padding:35px;
+    }
+
+    .cover{
+        width:240px;
+        height:240px;
+    }
+
+    #title{
+        font-size:34px;
+    }
+
+    #artist{
+        font-size:20px;
+    }
+
+    .controls button{
+        width:65px;
+        height:65px;
+    }
+
+    #play{
+        width:75px;
+        height:75px;
+        font-size:30px;
     }
 
 }
